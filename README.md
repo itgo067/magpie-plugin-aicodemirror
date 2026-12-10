@@ -1,6 +1,6 @@
 # opencode-aicodemirror-auth
 
-将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 25 个模型。
+将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 31 个模型。
 
 Claude 使用 Anthropic Messages，OpenAI、Gemini、Grok 统一使用官方 `/v1` Responses，无需全局切换协议。运行时依赖为零，AI SDK 由 Magpie 宿主提供。
 
@@ -85,9 +85,10 @@ magpie provider test aicodemirror grok-4.7
 | `gpt-6-sol` | $2 | $10 | $2.5 | $0.2 |
 | `gpt-5.6-sol` | $5 | $30 | $6.25 | $0.5 |
 | `gpt-5.6-terra` | $2 | $12 | $2.5 | $0.2 |
+| `gemini-4-neon` | $3 | $15 | — | $0.15 |
 | `gemini-4-hydrogen` | $1.5 | $7.5 | — | $0.075 |
-| `gemini-4-carbon` | $2 | $10 | — | $0.1 |
-| `gemini-4-argon` | $2 | $10 | — | $0.1 |
+| `gemini-4-carbon` | $4 | $20 | — | $0.2 |
+| `gemini-4-argon` | $4 | $20 | — | $0.2 |
 | `gemini-3.8-flash` | $0.75 | $3.75 | — | $0.075 |
 | `gemini-3-flash-preview` | $0.5 | $3 | — | $0.05 |
 | `grok-4.7` | $2 | $6 | — | $0.5 |
@@ -123,7 +124,7 @@ Magpie 的静态成本字段无法随单次请求上下文长度自动切换，�
 
 - Claude：官方渠道稳定 `0.56x`、官方渠道 `0.42x`、CC 外场景专用 `0.42x`、三方逆向 `0.16x`。
 - OpenAI：官方直连 `0.75x`、官方订阅 `0.07x`。
-- Gemini：官方直连 `0.52x`、官方订阅 `0.09x`。
+- Gemini：官方直连 `0.68x`、官方订阅 `0.18x`。
 - Grok：官方订阅 `0.06x`。
 
 ## 配置覆盖

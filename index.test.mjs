@@ -41,12 +41,12 @@ test("Claude uses Anthropic and the other families use the official Responses AP
   })
 })
 
-test("catalog contains all 30 unique models in four families", () => {
-  expect(MODELS).toHaveLength(30)
-  expect(new Set(MODELS.map((m) => m.id)).size).toBe(30)
+test("catalog contains all 31 unique models in four families", () => {
+  expect(MODELS).toHaveLength(31)
+  expect(new Set(MODELS.map((m) => m.id)).size).toBe(31)
   expect(MODELS.filter((m) => m.protocol === "anthropic")).toHaveLength(13)
   expect(MODELS.filter((m) => m.id.startsWith("gpt-"))).toHaveLength(8)
-  expect(MODELS.filter((m) => m.id.startsWith("gemini-"))).toHaveLength(5)
+  expect(MODELS.filter((m) => m.id.startsWith("gemini-"))).toHaveLength(6)
   expect(MODELS.filter((m) => m.id.startsWith("grok-"))).toHaveLength(4)
 })
 
@@ -62,6 +62,18 @@ test("official standard prices include cache write and read", () => {
     output: 5,
     cache_write: 1.25,
     cache_read: 0.05,
+  })
+  expect(entry(byId("gemini-4-neon")).cost).toEqual({
+    input: 3,
+    output: 15,
+    cache_write: 0,
+    cache_read: 0.15,
+  })
+  expect(entry(byId("gemini-4-carbon")).cost).toEqual({
+    input: 4,
+    output: 20,
+    cache_write: 0,
+    cache_read: 0.2,
   })
   expect(entry(byId("gemini-3.8-flash")).cost.cache_read).toBe(0.075)
   expect(entry(byId("grok-build-0.1")).cost).toEqual({
@@ -104,7 +116,7 @@ test("model() returns a full OpenCode model with per-model routing", () => {
   })
   expect(out.capabilities.toolcall).toBe(true)
   expect(out.capabilities.input.image).toBe(true)
-  expect(out.cost.cache.read).toBe(0.1)
+  expect(out.cost.cache.read).toBe(0.2)
   expect(out.free).toBeUndefined()
 })
 
@@ -121,7 +133,7 @@ test("config hook creates all models and preserves user overrides", async () => 
   await plugin.config(cfg)
   const p = cfg.provider.aicodemirror
   expect(p.name).toBe("mine")
-  expect(Object.keys(p.models)).toHaveLength(30)
+  expect(Object.keys(p.models)).toHaveLength(31)
   expect(p.models["claude-opus-5-5"].name).toBe("custom")
   expect(p.models["claude-opus-5-5"].cost.input).toBe(4)
   expect(p.models["claude-opus-5-5"].provider.api).toBe(`${CHINA_ORIGIN}/api/claudecode/v1`)
@@ -203,7 +215,7 @@ test("models hook is static and does not invent unknown free models", async () =
   const provider = { models: { existing: true } }
   expect(await plugin.provider.models(provider, {})).toBe(provider.models)
   const out = await plugin.provider.models(provider, { auth: { type: "api", key: "sk-test" } })
-  expect(Object.keys(out)).toHaveLength(30)
+  expect(Object.keys(out)).toHaveLength(31)
   expect(out["gpt-6-astra"].api.npm).toBe("@ai-sdk/openai")
   expect(Object.values(out).every((m) => m.free === undefined)).toBe(true)
   expect(staticModels(GLOBAL_ORIGIN)["grok-4.7"].limit.context).toBe(500_000)
