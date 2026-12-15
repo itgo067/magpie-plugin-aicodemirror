@@ -1,6 +1,6 @@
 # opencode-aicodemirror-auth
 
-将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 31 个模型。
+将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 32 个模型。
 
 Claude 使用 Anthropic Messages，OpenAI、Gemini、Grok 统一使用官方 `/v1` Responses，无需全局切换协议。运行时依赖为零，AI SDK 由 Magpie 宿主提供。
 
@@ -77,6 +77,7 @@ magpie provider test aicodemirror grok-4.7
 | `claude-opus-4-6` | $5 | $25 | $6.25 | $0.5 |
 | `claude-sonnet-4-6` | $3 | $15 | $3.75 | $0.3 |
 | `claude-haiku-4-5-20251001` | $1 | $5 | $1.25 | $0.1 |
+| `gpt-6.3-astra` | $8 | $40 | $10 | $0.4 |
 | `gpt-6.2-astra` | $8 | $40 | $10 | $0.4 |
 | `gpt-6.2-sol` | $2 | $10 | $2.5 | $0.1 |
 | `gpt-6-astra` | $10 | $50 | $12.5 | $1 |
@@ -103,6 +104,7 @@ magpie provider test aicodemirror grok-4.7
 | 模型 | 阈值 | 输入 | 输出 | 缓存创建 | 缓存读取 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `claude-haiku-5-5` | >100K | $0.5 | $2.5 | $0.625 | $0.05 |
+| `gpt-6.3-astra` | >272K | $16 | $60 | $20 | $0.8 |
 | `gpt-6.2-astra` | >272K | $16 | $60 | $20 | $0.8 |
 | `gpt-6.2-sol` | >272K | $4 | $15 | $5 | $0.2 |
 | `gpt-6-astra` | >272K | $20 | $75 | $25 | $2 |
