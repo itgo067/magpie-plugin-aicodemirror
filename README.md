@@ -1,6 +1,6 @@
 # opencode-aicodemirror-auth
 
-将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 32 个模型。
+将 [AICodeMirror](https://www.aicodemirror.ai/) 接入 [Magpie](https://usemagpie.ai) / [OpenCode](https://opencode.ai)，在同一个 `aicodemirror` provider 中提供 **Claude、OpenAI、Gemini、Grok** 四族共 33 个模型。
 
 Claude 使用 Anthropic Messages，OpenAI、Gemini、Grok 统一使用官方 `/v1` Responses，无需全局切换协议。运行时依赖为零，AI SDK 由 Magpie 宿主提供。
 
